@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapsDcant — Perfume Boutique</title>
+  <meta name="description" content="RapsDcant. Luxury perfume crafted for the modern connoisseur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="reveal-animations.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="nav-logo">RapsD<span>cant</span></a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="active">Home</a></li>
+          <li class="nav-item"><a href="#collection">Collection</a></li>
+          <li class="nav-item"><a href="#atelier">Atelier</a></li>
+          <li class="nav-item"><a href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <div class="nav-icon cart" title="View Cart">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="2" y="4" width="20" height="16" rx="0"></rect>
+              <path d="M2 8h20M9 4v4M15 4v4"></path>
+            </svg>
+            <span class="cart-count">0</span>
+          </div>
+          <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-content" data-reveal="zoom">
+      <span class="hero-kicker">Est. 2024 — Luxury Fragrance</span>
+      <h1>Perfume<br>For The<br><em>Modern</em> Era</h1>
+      <p class="hero-sub">Raw ingredients. Bold composition. Scents that refuse to whisper.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn btn-primary">Explore Collection</a>
+        <a href="contact.html" class="btn btn-ghost">Book Consultation</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">Scroll ↓</div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Luxury Perfume Since 2024 <em>✕</em> </span>
+      <span>Raw Ingredients <em>✕</em> </span>
+      <span>Global Sourcing <em>✕</em> </span>
+      <span>Vegan &amp; Cruelty-Free <em>✕</em> </span>
+      <span>Limited Editions <em>✕</em> </span>
+      <span>Luxury Perfume Since 2024 <em>✕</em> </span>
+      <span>Raw Ingredients <em>✕</em> </span>
+      <span>Global Sourcing <em>✕</em> </span>
+      <span>Vegan &amp; Cruelty-Free <em>✕</em> </span>
+      <span>Limited Editions <em>✕</em> </span>
+    </div>
+  </div>
+
+  <!-- Gallery / Categories -->
+  <section id="gallery" class="section categories">
+    <div class="container">
+      <div class="section-head" data-reveal="fade">
+        <span class="section-num">01.</span>
+        <div class="section-title">
+          <h2>By Essence</h2>
+          <p class="section-tagline">Find your signature — 4 collections</p>
+        </div>
+      </div>
+      <div class="category-grid" data-reveal="stagger">
+        <a href="#collection" class="category-item" data-reveal="zoom">
+          <img src="images/women.jpg" alt="Feminine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80'">
+          <span class="category-num">01</span>
+          <div class="category-caption">
+            <h3>Feminine</h3>
+            <p>Floral · Elegant</p>
+          </div>
+        </a>
+        <a href="#collection" class="category-item" data-reveal="zoom">
+          <img src="images/men.jpg" alt="Masculine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80'">
+          <span class="category-num">02</span>
+          <div class="category-caption">
+            <h3>Masculine</h3>
+            <p>Woody · Bold</p>
+          </div>
+        </a>
+        <a href="#collection" class="category-item" data-reveal="zoom">
+          <img src="images/unisex.jpg" alt="Unisex" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80'">
+          <span class="category-num">03</span>
+          <div class="category-caption">
+            <h3>Unisex</h3>
+            <p>Amber · Musk</p>
+          </div>
+        </a>
+        <a href="#collection" class="category-item" data-reveal="zoom">
+          <img src="images/parfum.jpg" alt="Parfum" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=800&q=80'">
+          <span class="category-num">04</span>
+          <div class="category-caption">
+            <h3>Parfum</h3>
+            <p>Extrait · High</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection / Products -->
+  <section id="collection" class="section products">
+    <div class="container">
+      <div class="section-head" data-reveal="fade">
+        <span class="section-num">02.</span>
+        <div class="section-title">
+          <h2>The Collection</h2>
+          <p class="section-tagline">Handcrafted · Limited run</p>
+        </div>
+      </div>
+      <div class="product-grid" data-reveal="stagger">
+        <!-- Loaded dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section stats">
+    <div class="container">
+      <div class="section-head" data-reveal="fade" style="border-bottom-color: rgba(255,255,255,0.3);">
+        <span class="section-num" style="color: var(--paper);">03.</span>
+        <div class="section-title">
+          <h2 style="color: var(--paper);">By The Numbers</h2>
+          <p class="section-tagline" style="color: rgba(255,255,255,0.6);">A brand in motion</p>
+        </div>
+      </div>
+      <div class="stats-grid" data-reveal="stagger">
+        <div class="stat-card" data-reveal="fade">
+          <div class="stat-number">06</div>
+          <div class="stat-label">Signature Scents</div>
+        </div>
+        <div class="stat-card" data-reveal="fade">
+          <div class="stat-number">12+</div>
+          <div class="stat-label">Countries Sourced</div>
+        </div>
+        <div class="stat-card" data-reveal="fade">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Cruelty Free</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atelier / About -->
+  <section id="atelier" class="section about">
+    <div class="container">
+      <div class="section-head" data-reveal="fade">
+        <span class="section-num">04.</span>
+        <div class="section-title">
+          <h2>The Atelier</h2>
+          <p class="section-tagline">Where scent becomes art</p>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="about-text" data-reveal="left">
+          <p>Founded in 2024, RapsDcant stands against the ordinary. We craft scent as a statement — raw, unfiltered, deliberate.</p>
+          <p>Every bottle carries rare ingredients sourced from the far corners of the globe, composed by master perfumers who treat fragrance as architecture. Nothing is accidental. Nothing is average.</p>
+          <div class="features">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"></path><path d="M5 6l7-3 7 3"></path></svg>
+              </div>
+              <div>
+                <h4>Natural Ingredients</h4>
+                <p>Sustainably sourced</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path></svg>
+              </div>
+              <div>
+                <h4>Global Sourcing</h4>
+                <p>Rare materials worldwide</p>
+              </div>
+            </div>
+          </div>
+          <a href="#collection" class="btn btn-primary" style="margin-top: 28px;">Discover The Range</a>
+        </div>
+        <div class="about-image" data-reveal="right">
+          <div class="image-frame">
+            <img src="images/bottle.jpg" alt="Perfume Bottle" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80'">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section-head" data-reveal="fade" style="border-bottom-color: rgba(255,255,255,0.3);">
+        <span class="section-num" style="color: var(--accent);">05.</span>
+        <div class="section-title">
+          <h2 style="color: var(--paper);">Connoisseur Voices</h2>
+          <p class="section-tagline" style="color: rgba(255,255,255,0.6);">Unfiltered reviews</p>
+        </div>
+      </div>
+      <div class="testimonial-grid" data-reveal="stagger">
+        <div class="testimonial-card" data-reveal="fade">
+          <p class="testimonial-text">"Noir Éternel is a statement, not a scent. It refuses to disappear."</p>
+          <div class="testimonial-author">
+            <span class="author-top"></span>
+            <div class="author-info">
+              <h4>Eleanor R.</h4>
+              <p>Brand Director</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-reveal="fade">
+          <p class="testimonial-text">"Lumière Dorée captured my essence perfectly. My signature, forever."</p>
+          <div class="testimonial-author">
+            <span class="author-top"></span>
+            <div class="author-info">
+              <h4>Marcus T.</h4>
+              <p>Creative Director</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section newsletter">
+    <div class="container">
+      <div class="newsletter-content" data-reveal="zoom">
+        <h2>Join The Circle</h2>
+        <p class="section-tagline" style="margin-bottom: 24px;">Early access · Sample drops · No spam</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>RapsD<span>cant</span></h3>
+          <p>Luxury fragrance for the modern connoisseur. Composed with intent.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#collection">All Products</a></li>
+            <li><a href="#gallery">Collections</a></li>
+            <li><a href="#">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Atelier</h4>
+          <ul>
+            <li><a href="#atelier">Our Story</a></li>
+            <li><a href="#">Craftsmanship</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024 RapsDcant. All rights reserved.</span>
+        <span>Made with intent.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="cart-backdrop"></div>
+  <div class="cart-modal">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close">&times;</button>
+    </div>
+    <div class="cart-items">
+      <div class="empty-cart">Your cart is empty.</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span>$0.00</span>
+      </div>
+      <button class="btn btn-primary" style="width: 100%">Checkout</button>
+    </div>
+  </div>
+
+  <div class="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script src="reveal-animations.js" defer></script>
+</body>
+</html>

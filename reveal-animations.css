@@ -1,0 +1,172 @@
+/* ==========================================================================
+   RapsDcant — Premium Motion System
+   Smooth, luxurious easing with depth & overshoot.
+   ========================================================================== */
+
+:root {
+  --reveal-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --reveal-fade-in: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+/* ---------- Base scroll reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 1.25s var(--reveal-out), transform 1.25s var(--reveal-out), filter 1.25s var(--reveal-out);
+  will-change: opacity, transform, filter;
+}
+
+[data-reveal="fade"] {
+  transform: translateY(48px);
+  filter: blur(6px);
+}
+[data-reveal="zoom"] {
+  transform: scale(0.88);
+  filter: blur(6px);
+}
+[data-reveal="left"] {
+  transform: translateX(-42px);
+  filter: blur(5px);
+}
+[data-reveal="right"] {
+  transform: translateX(42px);
+  filter: blur(5px);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- Stagger grids ---------- */
+[data-reveal="stagger"] > * {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(4px);
+  transition: opacity 1s var(--reveal-out), transform 1s var(--reveal-out), filter 1s var(--reveal-out);
+}
+[data-reveal="stagger"].revealed > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+[data-reveal="stagger"].revealed > *:nth-child(1) { transition-delay: 0ms; }
+[data-reveal="stagger"].revealed > *:nth-child(2) { transition-delay: 110ms; }
+[data-reveal="stagger"].revealed > *:nth-child(3) { transition-delay: 220ms; }
+[data-reveal="stagger"].revealed > *:nth-child(4) { transition-delay: 330ms; }
+[data-reveal="stagger"].revealed > *:nth-child(5) { transition-delay: 440ms; }
+[data-reveal="stagger"].revealed > *:nth-child(6) { transition-delay: 550ms; }
+
+/* ---------- Hero headline: masked line reveal ---------- */
+.hero h1 .line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.hero h1 .line-inner {
+  display: block;
+  transform: translateY(110%) skewY(4deg);
+  opacity: 0;
+  transition: transform 1.2s var(--reveal-elastic), opacity 0.6s ease-out;
+  will-change: transform;
+}
+.hero h1 .line-inner.reveal {
+  transform: translateY(0) skewY(0);
+  opacity: 1;
+}
+
+/* ---------- Section titles: word reveal ---------- */
+.split-title h2,
+.about-content h2,
+.newsletter h2 {
+  display: block;
+}
+.w-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.w-inner {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1s var(--reveal-out);
+  will-change: transform;
+}
+.w-inner.in-view {
+  transform: translateY(0);
+}
+
+/* ---------- Image frame mask reveal ---------- */
+.image-frame {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.3s var(--reveal-out);
+}
+.image-frame img {
+  transform: scale(1.25);
+  transition: transform 1.3s var(--reveal-out);
+}
+.image-frame.reveal {
+  clip-path: inset(0 0 0 0);
+}
+.image-frame.reveal img {
+  transform: scale(1);
+}
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2, var(--accent)));
+  z-index: 2000;
+  transform-origin: left;
+  transition: width 0.1s linear;
+}
+.scroll-progress::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 40px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  filter: blur(4px);
+}
+
+/* ---------- Cards: subtle hover shift (JS tilt) ---------- */
+.tilt {
+  transition: transform 0.4s ease-out, box-shadow 0.4s ease-out, border-color 0.4s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ---------- Section number shimmer ---------- */
+.section-num {
+  background: linear-gradient(90deg, var(--accent) 20%, #ffd0cc 50%, var(--accent) 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: numShimmer 4s linear infinite;
+}
+@keyframes numShimmer {
+  to { background-position: -200% center; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal] > *,
+  .hero h1 .line-inner, .w-inner, .image-frame, .image-frame img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: inset(0 0 0 0) !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

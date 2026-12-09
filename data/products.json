@@ -1,0 +1,76 @@
+﻿{
+  "products": [
+    {
+      "id": 1,
+      "name": "Noir Éternel",
+      "price": 245.00,
+      "description": "A deep, seductive blend of black amber and rare oud wood that lingers on the skin like a captivating secret.",
+      "notes": "Top: Blackcurrant, Cardamom\nHeart: Oud, Rose Absolute\nBase: Amber, Vanilla, Musk",
+      "concentration": "Parfum",
+      "gender": "Unisex",
+      "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
+      "rating": 4.9,
+      "reviews": 128
+    },
+    {
+      "id": 2,
+      "name": "Lumière Dorée",
+      "price": 189.00,
+      "description": "Golden sunlight captured in a crystal vessel - warm saffron and rich vanilla elevated by fresh Mediterranean citrus.",
+      "notes": "Top: Bergamot, Saffron\nHeart: Jasmine, Orange Blossom\nBase: Vanilla, Amber, Woodsy Accords",
+      "concentration": "Eau de Parfum",
+      "gender": "Unisex",
+      "image": "https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80",
+      "rating": 4.8,
+      "reviews": 95
+    },
+    {
+      "id": 3,
+      "name": "Sillage D'Or",
+      "price": 220.00,
+      "description": "An opulent fragrance commanding attention with its rich, honeyed floral composition and hypnotic warmth.",
+      "notes": "Top: Honey, Peach\nHeart: Tuberose, Ylang-Ylang\nBase: Sandalwood, Benzoin, Civet",
+      "concentration": "Eau de Parfum",
+      "gender": "Feminine",
+      "image": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80",
+      "rating": 4.7,
+      "reviews": 87
+    },
+    {
+      "id": 4,
+      "name": "Vapeur D'Iris",
+      "price": 195.00,
+      "description": "Powdery elegance redefined - velvety Florentine iris butter paired with vibrant violet leaf and white musk.",
+      "notes": "Top: Violet Leaf, Iris Root\nHeart: Orris, Lilac\nBase: Cedar, White Musk, Ambroxan",
+      "concentration": "Eau de Parfum",
+      "gender": "Feminine",
+      "image": "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80",
+      "rating": 4.6,
+      "reviews": 72
+    },
+    {
+      "id": 5,
+      "name": "Ciel D'Ébène",
+      "price": 275.00,
+      "description": "Midnight essence - smoky incense blended with intoxicating black vanilla and exotic dark woods.",
+      "notes": "Top: Pink Pepper, Incense\nHeart: Leather, Labdanum\nBase: Vanilla, Patchouli, Agarwood",
+      "concentration": "Parfum Extraordinaire",
+      "gender": "Unisex",
+      "image": "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=800&q=80",
+      "rating": 4.9,
+      "reviews": 142
+    },
+    {
+      "id": 6,
+      "name": "Fleur De Nuit",
+      "price": 165.00,
+      "description": "Mysterious night-blooming flowers paired with soft cashmeran and glowing amber aura.",
+      "notes": "Top: Green Notes, Mandarin\nHeart: Night Blooming Cereus, Gardenia\nBase: White Musk, Cashmeran",
+      "concentration": "Eau de Parfum",
+      "gender": "Feminine",
+      "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80",
+      "rating": 4.5,
+      "reviews": 63
+    }
+  ]
+}
