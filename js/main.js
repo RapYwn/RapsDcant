@@ -3,6 +3,117 @@ document.addEventListener("DOMContentLoaded", () => {
   const WISHLIST_KEY = "rapsdcant_wishlist";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const FALLBACK_PRODUCTS = [
+    {
+      id: 1,
+      number: "01",
+      name: "Noir Éternel",
+      idSubtitle: "Malam Abadi",
+      price: 245.0,
+      priceIdr: 3675000,
+      volume: "50ml",
+      description: "Perpaduan memikat antara amber hitam pekat dan kayu gaharu langka yang melekat di kulit layaknya rahasia malam.",
+      notes: "Atas: Blackcurrant, Kapulaga\nTengah: Kayu Gaharu, Mawar Absolut\nDasar: Amber, Vanila, Musk",
+      concentration: "Parfum",
+      gender: "Uniseks",
+      bestSeller: false,
+      panelStyle: "speedlines",
+      image: "images/manga-p1.jpg",
+      rating: 4.9,
+      reviews: 128
+    },
+    {
+      id: 2,
+      number: "02",
+      name: "Lumière Dorée",
+      idSubtitle: "Cahaya Emas",
+      price: 189.0,
+      priceIdr: 2835000,
+      volume: "75ml",
+      description: "Sinar keemasan yang terperangkap dalam botol kristal — safron hangat dan vanila mewah berpadu dengan kesegaran sitrus Mediterania.",
+      notes: "Atas: Bergamot, Safron\nTengah: Melati, Bunga Jeruk\nDasar: Vanila, Amber, Kayu Hangat",
+      concentration: "Eau de Parfum",
+      gender: "Uniseks",
+      bestSeller: true,
+      panelStyle: "halftone",
+      image: "images/manga-p2.jpg",
+      rating: 4.8,
+      reviews: 95
+    },
+    {
+      id: 3,
+      number: "03",
+      name: "Sillage D'Or",
+      idSubtitle: "Jejak Keemasan",
+      price: 220.0,
+      priceIdr: 3300000,
+      volume: "50ml",
+      description: "Aroma megah yang memancarkan karisma lewat komposisi floral berlapis madu dengan kehangatan yang menghipnotis.",
+      notes: "Atas: Madu Hutan, Persik\nTengah: Sedap Malam, Kenanga\nDasar: Cendana, Benzoin, Musk Hangat",
+      concentration: "Eau de Parfum",
+      gender: "Feminin",
+      bestSeller: false,
+      panelStyle: "wind",
+      image: "images/manga-p3.jpg",
+      rating: 4.7,
+      reviews: 87
+    },
+    {
+      id: 4,
+      number: "04",
+      name: "Vapeur D'Iris",
+      idSubtitle: "Kabut Iris",
+      price: 195.0,
+      priceIdr: 2925000,
+      volume: "50ml",
+      description: "Keanggunan bertekstur lembut — mentega akar iris Florence dipadukan dengan daun violet segar dan musk putih bersih.",
+      notes: "Atas: Daun Violet, Akar Iris\nTengah: Orris, Bunga Lilac\nDasar: Cedar, Musk Putih, Ambroxan",
+      concentration: "Eau de Parfum",
+      gender: "Feminin",
+      bestSeller: false,
+      panelStyle: "halftone",
+      image: "images/manga-p4.svg",
+      rating: 4.6,
+      reviews: 72
+    },
+    {
+      id: 5,
+      number: "05",
+      name: "Ciel D'Ébène",
+      idSubtitle: "Langit Eboni",
+      price: 275.0,
+      priceIdr: 4125000,
+      volume: "100ml",
+      description: "Esensi tengah malam — asap dupa mistis berpadu dengan vanila hitam memabukkan dan kayu eksotis gelap.",
+      notes: "Atas: Lada Merah, Dupa Kemenyan\nTengah: Kulit Hitam, Labdanum\nDasar: Vanila Hitam, Nilam, Gaharu",
+      concentration: "Parfum Ekstra",
+      gender: "Uniseks",
+      bestSeller: true,
+      panelStyle: "speedlines",
+      image: "images/manga-p5.svg",
+      rating: 4.9,
+      reviews: 142
+    },
+    {
+      id: 6,
+      number: "06",
+      name: "Fleur De Nuit",
+      idSubtitle: "Bunga Malam",
+      price: 165.0,
+      priceIdr: 2475000,
+      volume: "50ml",
+      description: "Bunga-bunga yang mekar di keheningan malam berpadu dengan kelembutan kasmir dan aura amber bercahaya.",
+      notes: "Atas: Daun Hijau, Mandarin\nTengah: Wijaya Kusuma, Gardenia\nDasar: Musk Putih, Cashmeran",
+      concentration: "Eau de Parfum",
+      gender: "Feminin",
+      bestSeller: false,
+      panelStyle: "wind",
+      image: "images/manga-p6.svg",
+      rating: 4.5,
+      reviews: 63
+    }
+  ];
+
   let cart = loadStorage(CART_KEY, []);
   let wishlist = loadStorage(WISHLIST_KEY, []);
   let allProducts = [];
@@ -60,14 +171,15 @@ document.addEventListener("DOMContentLoaded", () => {
     curtain?.classList.add("is-hidden");
     finishIntroReveal();
   } else {
-    setTimeout(finishIntroReveal, 260);
+    setTimeout(finishIntroReveal, 760);
     setTimeout(() => {
       curtain.classList.remove("is-opening");
       curtain.classList.add("is-hidden");
-    }, 820);
+    }, 1620);
   }
 
   window.addEventListener("pageshow", () => {
+    document.body.classList.remove("anime-leaving");
     if (curtain) {
       curtain.classList.remove("is-closing", "is-opening");
       curtain.classList.add("is-hidden");
@@ -81,11 +193,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const href = link.getAttribute("href");
       if (!href) return;
       e.preventDefault();
-      curtain.classList.remove("is-hidden", "is-opening");
+      document.body.classList.add("anime-leaving");
+      curtain.classList.remove("is-hidden", "is-opening", "is-closing");
+      void curtain.offsetWidth;
       curtain.classList.add("is-closing");
+      const targetUrl = new URL(href, window.location.href).href;
       setTimeout(() => {
-        window.location.href = href;
-      }, 310);
+        if (targetUrl === window.location.href) {
+          window.location.reload();
+        } else {
+          window.location.href = href;
+        }
+      }, 860);
     });
   });
 
@@ -148,7 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pop.style.left = `${rect.left + rect.width / 2}px`;
     pop.style.top = `${rect.top - 6}px`;
     document.body.appendChild(pop);
-    setTimeout(() => pop.remove(), 580);
+    setTimeout(() => pop.remove(), 980);
   }
 
   function triggerCartBadgePop() {
@@ -167,7 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
     slashEl.classList.remove("is-slashing");
     void slashEl.offsetWidth;
     slashEl.classList.add("is-slashing");
-    setTimeout(() => slashEl.classList.remove("is-slashing"), 360);
+    setTimeout(() => slashEl.classList.remove("is-slashing"), 800);
   }
 
   // Modal Pratinjau Cepat
@@ -369,7 +488,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return res.json();
       })
       .then((data) => {
-        allProducts = Array.isArray(data.products) ? data.products : [];
+        allProducts = Array.isArray(data.products) && data.products.length ? data.products : FALLBACK_PRODUCTS;
         const params = new URLSearchParams(window.location.search);
         const q = params.get("q");
         const f = params.get("filter");
@@ -386,8 +505,11 @@ document.addEventListener("DOMContentLoaded", () => {
         applyFiltersAndRender(false);
       })
       .catch((err) => {
-        console.error("Error memuat produk:", err);
-        grid.innerHTML = `<div class="empty-filter-state"><p>Gagal memuat katalog parfum.</p></div>`;
+        console.warn("Memakai data katalog cadangan:", err);
+        allProducts = FALLBACK_PRODUCTS;
+        syncFilterButtons();
+        updateWishlistUI();
+        applyFiltersAndRender(false);
       });
   }
 
@@ -441,10 +563,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const badgeHtml = product.bestSeller
           ? `<div class="bestseller-badge"><span>TERLARIS</span><small>PILIHAN</small></div>`
           : "";
-        const staggerDelay = (index % 3) * 75;
+        const staggerDelay = (index % 3) * 110;
 
         return `
-        <article class="product-card" data-product-id="${product.id}" data-anime-reveal="card" style="transition-delay:${staggerDelay}ms">
+        <article class="product-card anime-card-enter" data-product-id="${product.id}" style="animation-delay:${staggerDelay}ms">
           <div class="product-art-panel ${getPanelBgClass(product.panelStyle)}" data-quickview="${product.id}">
             <button
               type="button"
