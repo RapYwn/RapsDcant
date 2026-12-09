@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <pattern id="night-tone" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.95" fill="#0A0A0A" opacity="0.34"/>
+    </pattern>
+    <pattern id="night-dense" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#0A0A0A" opacity="0.52"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="#FFFFFF"/>
+
+  <!-- Soft halftone night aura -->
+  <circle cx="320" cy="252" r="158" fill="url(#night-tone)" opacity="0.5"/>
+  <circle cx="320" cy="252" r="118" fill="#FFFFFF"/>
+  <ellipse cx="320" cy="420" rx="134" ry="12" fill="url(#night-dense)"/>
+
+  <!-- Night-blooming botanical florals flanking the flacon -->
+  <g stroke="#0A0A0A" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left flower -->
+    <path d="M224 398 C196 368, 178 334, 174 294" fill="none" stroke-width="2.4"/>
+    <path d="M196 362 C164 352, 150 328, 162 308 C180 322, 192 342, 196 362 Z" fill="url(#night-tone)" stroke-width="1.8"/>
+    <circle cx="174" cy="274" r="24" fill="#FFFFFF" stroke-width="2.2"/>
+    <path d="M174 244 C184 256, 184 268, 174 274 C164 268, 164 256, 174 244 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <path d="M204 274 C192 284, 180 284, 174 274 C180 264, 192 264, 204 274 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <path d="M174 304 C164 292, 164 280, 174 274 C184 280, 184 292, 174 304 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <path d="M144 274 C156 264, 168 264, 174 274 C168 284, 156 284, 144 274 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="174" cy="274" r="6" fill="#0A0A0A"/>
+
+    <!-- Right flower -->
+    <path d="M416 398 C444 368, 462 334, 466 294" fill="none" stroke-width="2.4"/>
+    <path d="M444 362 C476 352, 490 328, 478 308 C460 322, 448 342, 444 362 Z" fill="url(#night-tone)" stroke-width="1.8"/>
+    <circle cx="466" cy="274" r="22" fill="#FFFFFF" stroke-width="2.2"/>
+    <path d="M466 246 C475 257, 475 268, 466 274 C457 268, 457 257, 466 246 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <path d="M494 274 C483 283, 472 283, 466 274 C472 265, 483 265, 494 274 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <path d="M466 302 C457 291, 457 280, 466 274 C475 280, 475 291, 466 302 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <path d="M438 274 C449 265, 460 265, 466 274 C460 283, 449 283, 438 274 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="466" cy="274" r="5.5" fill="#0A0A0A"/>
+  </g>
+
+  <!-- Sculpted luxury flacon with crescent cap (Fleur De Nuit) -->
+  <g stroke="#0A0A0A" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Base pedestal -->
+    <path d="M260 392 L380 392 L372 412 L268 412 Z" fill="#0A0A0A" stroke-width="2.4"/>
+    <!-- Rounded-shoulder glass body -->
+    <path d="M250 226 C250 184, 286 168, 320 168 C354 168, 390 184, 390 226 L390 364 C390 382, 374 392, 354 392 L286 392 C266 392, 250 382, 250 364 Z" fill="#FFFFFF" stroke-width="3.2"/>
+    <!-- Inner glass & liquid -->
+    <path d="M266 232 C266 198, 294 184, 320 184 C346 184, 374 198, 374 232 L374 358 C374 372, 362 378, 348 378 L292 378 C278 378, 266 372, 266 358 Z" fill="#FFFFFF" stroke-width="1.6"/>
+    <path d="M266 258 Q320 266 374 258 L374 358 C374 372, 362 378, 348 378 L292 378 C278 378, 266 372, 266 358 Z" fill="url(#night-tone)" stroke-width="1.4"/>
+    <!-- Dip tube -->
+    <line x1="320" y1="168" x2="326" y2="372" stroke-width="1.6" opacity="0.65"/>
+    <!-- Vertical glass shine -->
+    <path d="M276 226 C276 206, 286 198, 296 195" fill="none" stroke="#0A0A0A" stroke-width="1.6"/>
+
+    <!-- Oval inked medallion label -->
+    <ellipse cx="320" cy="296" rx="34" ry="44" fill="#FFFFFF" stroke-width="2.2"/>
+    <ellipse cx="320" cy="296" rx="28" ry="38" fill="none" stroke-width="1"/>
+    <path d="M320 274 C312 282, 312 296, 320 304 C316 294, 316 284, 320 274 Z" fill="#0A0A0A"/>
+    <line x1="302" y1="314" x2="338" y2="314" stroke-width="1.8"/>
+
+    <!-- Decorative collar -->
+    <rect x="294" y="138" width="52" height="30" fill="#FFFFFF" stroke-width="2.6"/>
+    <rect x="294" y="148" width="52" height="9" fill="#0A0A0A" stroke-width="1.2"/>
+
+    <!-- Sculpted crescent moon cap -->
+    <path d="M324 54 C284 56, 264 90, 280 124 C290 138, 306 140, 320 138 C298 128, 294 94, 312 72 C320 62, 332 58, 346 60 C338 56, 331 54, 324 54 Z" fill="#0A0A0A" stroke-width="2.6"/>
+    <path d="M320 62 C292 66, 278 96, 290 120" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+  </g>
+
+  <!-- Sparkles & floating petals -->
+  <path d="M228 136 L232 148 L244 152 L232 156 L228 168 L224 156 L212 152 L224 148 Z" fill="#0A0A0A"/>
+  <path d="M412 128 L415 137 L424 140 L415 143 L412 152 L409 143 L400 140 L409 137 Z" fill="#0A0A0A"/>
+  <path d="M398 188 C410 178, 424 184, 418 198 C408 202, 396 196, 398 188 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,61 @@
+/* Sistem Reveal Panel Manga & Transisi Anime */
+.manga-divider[data-anime-reveal="divider"]::before {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.manga-divider[data-anime-reveal="divider"] .manga-divider-label {
+  opacity: 0;
+  transform: scaleY(0.25);
+  transition: opacity 0.25s ease 0.14s, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s;
+}
+.manga-divider[data-anime-reveal="divider"].revealed::before {
+  transform: scaleX(1);
+}
+.manga-divider[data-anime-reveal="divider"].revealed .manga-divider-label {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+[data-anime-reveal="panel"] {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(14px);
+  transition: opacity 0.34s ease, clip-path 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-anime-reveal="panel"].revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+.product-card[data-anime-reveal="card"] {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translateY(16px);
+  transition:
+    opacity 0.28s ease,
+    clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s ease;
+}
+.product-card[data-anime-reveal="card"].revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translateY(0);
+}
+.product-card[data-anime-reveal="card"].revealed:hover {
+  transform: translate(-2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manga-divider[data-anime-reveal="divider"]::before,
+  .manga-divider[data-anime-reveal="divider"] .manga-divider-label,
+  [data-anime-reveal="panel"],
+  .product-card[data-anime-reveal="card"] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

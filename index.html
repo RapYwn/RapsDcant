@@ -1,324 +1,387 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RapsDcant — Perfume Boutique</title>
-  <meta name="description" content="RapsDcant. Luxury perfume crafted for the modern connoisseur.">
+  <title>RapsDcant — Butik Parfum Mewah Edisi Manga</title>
+  <meta name="description" content="RapsDcant. Butik parfum mewah untuk penikmat wewangian modern dalam tampilan editorial manga.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="reveal-animations.css">
+  <link rel="stylesheet" href="css/reveal-animations.css">
 </head>
-<body>
-  <!-- Header -->
-  <header>
-    <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="nav-logo">RapsD<span>cant</span></a>
-        <ul class="nav-menu">
-          <li class="nav-item"><a href="index.html" class="active">Home</a></li>
-          <li class="nav-item"><a href="#collection">Collection</a></li>
-          <li class="nav-item"><a href="#atelier">Atelier</a></li>
-          <li class="nav-item"><a href="#gallery">Gallery</a></li>
-          <li class="nav-item"><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="nav-actions">
-          <div class="nav-icon cart" title="View Cart">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="2" y="4" width="20" height="16" rx="0"></rect>
-              <path d="M2 8h20M9 4v4M15 4v4"></path>
-            </svg>
-            <span class="cart-count">0</span>
-          </div>
-          <div class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </div>
+<body class="anime-intro-pending">
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- Tirai Transisi Eyecatch Anime -->
+  <div class="anime-transition-curtain is-opening" id="anime-curtain" aria-hidden="true">
+    <div class="curtain-blade curtain-blade-left"></div>
+    <div class="curtain-blade curtain-blade-right"></div>
+    <div class="curtain-slash-line"></div>
+    <div class="curtain-eyecatch-stamp">
+      <span>BAB 01 &bull; RAPSDCANT</span>
+    </div>
+  </div>
+
+  <!-- Bilah Pengumuman Atas -->
+  <div class="announcement-bar" role="region" aria-label="Pengumuman spesial">
+    <p>
+      <span class="star" aria-hidden="true">★</span>
+      EDISI SPESIAL: BAB 01 &bull; AROMA MAWAR KELAM &bull; PENGIRIMAN KE SELURUH DUNIA
+      <span class="star" aria-hidden="true">★</span>
+    </p>
+  </div>
+
+  <!-- Header & Navigasi -->
+  <header class="manga-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Beranda RapsDcant">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+            <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M14 42 C10 31, 13 18, 23 12 M50 42 C54 31, 51 18, 41 12" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 30 C16 27, 17 22, 14 19 M52 30 C48 27, 47 22, 50 19 M18 46 C22 44, 23 40, 20 37 M46 46 C42 44, 41 40, 44 37" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M27 11 L32 7 L37 11 L35 15 L29 15 Z" fill="#0A0A0A"/>
+            <circle cx="32" cy="34" r="14" fill="#B91C1C" stroke="#0A0A0A" stroke-width="2"/>
+            <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20">R</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">RAPSDCANT</span>
+          <span class="brand-sub">BUTIK PARFUM MEWAH &bull; EST. 2024</span>
+        </span>
+      </a>
+
+      <span class="brand-divider" aria-hidden="true"></span>
+
+      <nav class="nav-menu" id="primary-nav" aria-label="Navigasi utama">
+        <a href="#collection" class="nav-link active" data-nav-filter="all">KOLEKSI</a>
+        <a href="#fragrance-notes" class="nav-link">AROMA</a>
+        <a href="#collection" class="nav-link" data-nav-filter="bestsellers">TERLARIS</a>
+        <a href="#atelier" class="nav-link">ARSIP MANGA</a>
+        <a href="contact.html" class="nav-link" data-page-transition>KONTAK</a>
       </nav>
+
+      <div class="header-actions">
+        <div class="header-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input type="search" id="product-search" placeholder="Cari parfum, aroma, koleksi..." aria-label="Cari parfum, aroma, atau koleksi">
+        </div>
+
+        <button type="button" class="nav-icon-btn nav-wishlist" id="wishlist-toggle" aria-label="Filter daftar favorit" title="Favorit">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-7.5-4.7-9.5-9.2C.9 8.2 3.1 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 3.7 0 5.9 3.7 4.3 7.3C19.5 16.3 12 21 12 21z"/>
+          </svg>
+          <span class="wishlist-count" hidden>0</span>
+        </button>
+
+        <button type="button" class="nav-icon-btn cart" aria-label="Buka keranjang belanja" title="Lihat Keranjang">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6.2"/>
+            <circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/>
+            <circle cx="17.5" cy="19.5" r="1.5" fill="currentColor"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+
+        <button type="button" class="nav-auth-btn" id="open-auth-btn">MASUK / DAFTAR</button>
+
+        <button type="button" class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero" id="top">
-    <div class="hero-bg"></div>
-    <div class="hero-content" data-reveal="zoom">
-      <span class="hero-kicker">Est. 2024 — Luxury Fragrance</span>
-      <h1>Perfume<br>For The<br><em>Modern</em> Era</h1>
-      <p class="hero-sub">Raw ingredients. Bold composition. Scents that refuse to whisper.</p>
-      <div class="hero-cta">
-        <a href="#collection" class="btn btn-primary">Explore Collection</a>
-        <a href="contact.html" class="btn btn-ghost">Book Consultation</a>
-      </div>
-    </div>
-    <div class="scroll-indicator">Scroll ↓</div>
-  </section>
-
-  <!-- Marquee -->
-  <div class="marquee">
-    <div class="marquee-track">
-      <span>Luxury Perfume Since 2024 <em>✕</em> </span>
-      <span>Raw Ingredients <em>✕</em> </span>
-      <span>Global Sourcing <em>✕</em> </span>
-      <span>Vegan &amp; Cruelty-Free <em>✕</em> </span>
-      <span>Limited Editions <em>✕</em> </span>
-      <span>Luxury Perfume Since 2024 <em>✕</em> </span>
-      <span>Raw Ingredients <em>✕</em> </span>
-      <span>Global Sourcing <em>✕</em> </span>
-      <span>Vegan &amp; Cruelty-Free <em>✕</em> </span>
-      <span>Limited Editions <em>✕</em> </span>
-    </div>
-  </div>
-
-  <!-- Gallery / Categories -->
-  <section id="gallery" class="section categories">
-    <div class="container">
-      <div class="section-head" data-reveal="fade">
-        <span class="section-num">01.</span>
-        <div class="section-title">
-          <h2>By Essence</h2>
-          <p class="section-tagline">Find your signature — 4 collections</p>
-        </div>
-      </div>
-      <div class="category-grid" data-reveal="stagger">
-        <a href="#collection" class="category-item" data-reveal="zoom">
-          <img src="images/women.jpg" alt="Feminine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80'">
-          <span class="category-num">01</span>
-          <div class="category-caption">
-            <h3>Feminine</h3>
-            <p>Floral · Elegant</p>
-          </div>
-        </a>
-        <a href="#collection" class="category-item" data-reveal="zoom">
-          <img src="images/men.jpg" alt="Masculine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80'">
-          <span class="category-num">02</span>
-          <div class="category-caption">
-            <h3>Masculine</h3>
-            <p>Woody · Bold</p>
-          </div>
-        </a>
-        <a href="#collection" class="category-item" data-reveal="zoom">
-          <img src="images/unisex.jpg" alt="Unisex" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80'">
-          <span class="category-num">03</span>
-          <div class="category-caption">
-            <h3>Unisex</h3>
-            <p>Amber · Musk</p>
-          </div>
-        </a>
-        <a href="#collection" class="category-item" data-reveal="zoom">
-          <img src="images/parfum.jpg" alt="Parfum" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=800&q=80'">
-          <span class="category-num">04</span>
-          <div class="category-caption">
-            <h3>Parfum</h3>
-            <p>Extrait · High</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Collection / Products -->
-  <section id="collection" class="section products">
-    <div class="container">
-      <div class="section-head" data-reveal="fade">
-        <span class="section-num">02.</span>
-        <div class="section-title">
-          <h2>The Collection</h2>
-          <p class="section-tagline">Handcrafted · Limited run</p>
-        </div>
-      </div>
-      <div class="product-grid" data-reveal="stagger">
-        <!-- Loaded dynamically by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats -->
-  <section class="section stats">
-    <div class="container">
-      <div class="section-head" data-reveal="fade" style="border-bottom-color: rgba(255,255,255,0.3);">
-        <span class="section-num" style="color: var(--paper);">03.</span>
-        <div class="section-title">
-          <h2 style="color: var(--paper);">By The Numbers</h2>
-          <p class="section-tagline" style="color: rgba(255,255,255,0.6);">A brand in motion</p>
-        </div>
-      </div>
-      <div class="stats-grid" data-reveal="stagger">
-        <div class="stat-card" data-reveal="fade">
-          <div class="stat-number">06</div>
-          <div class="stat-label">Signature Scents</div>
-        </div>
-        <div class="stat-card" data-reveal="fade">
-          <div class="stat-number">12+</div>
-          <div class="stat-label">Countries Sourced</div>
-        </div>
-        <div class="stat-card" data-reveal="fade">
-          <div class="stat-number">100%</div>
-          <div class="stat-label">Cruelty Free</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Atelier / About -->
-  <section id="atelier" class="section about">
-    <div class="container">
-      <div class="section-head" data-reveal="fade">
-        <span class="section-num">04.</span>
-        <div class="section-title">
-          <h2>The Atelier</h2>
-          <p class="section-tagline">Where scent becomes art</p>
-        </div>
-      </div>
-      <div class="about-content">
-        <div class="about-text" data-reveal="left">
-          <p>Founded in 2024, RapsDcant stands against the ordinary. We craft scent as a statement — raw, unfiltered, deliberate.</p>
-          <p>Every bottle carries rare ingredients sourced from the far corners of the globe, composed by master perfumers who treat fragrance as architecture. Nothing is accidental. Nothing is average.</p>
-          <div class="features">
-            <div class="feature-item">
-              <div class="feature-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"></path><path d="M5 6l7-3 7 3"></path></svg>
+  <main id="main-content">
+    <!-- Hero: Spread Manga Asimetris -->
+    <section class="hero-manga" aria-label="Bab parfum unggulan">
+      <div class="container">
+        <div class="manga-spread-frame">
+          <div class="manga-spread">
+            <!-- Panel Ilustrasi Kiri / Tengah -->
+            <div class="hero-panel-left manga-speedlines-radial">
+              <div class="hero-art-stage">
+                <img
+                  src="images/manga-hero.jpg"
+                  alt="Botol parfum kristal RapsDcant dikelilingi ilustrasi tinta mawar dan duri"
+                  class="hero-bottle-art"
+                >
               </div>
-              <div>
-                <h4>Natural Ingredients</h4>
-                <p>Sustainably sourced</p>
+              <span class="manga-sfx sfx-fuwa" aria-hidden="true">WUSSSH!</span>
+              <span class="manga-sfx sfx-shuu" aria-hidden="true">SSSHHH!</span>
+              <span class="manga-sfx sfx-kira" aria-hidden="true">KILAU!</span>
+            </div>
+
+            <!-- Panel Halftone Kanan -->
+            <div class="hero-panel-right manga-screentone-dense">
+              <div class="hero-mist-layer" aria-hidden="true"></div>
+            </div>
+
+            <!-- Garis Gutter Diagonal Manga -->
+            <svg class="hero-gutter-svg" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="664,0 680,0 596,480 580,480" fill="#FFFFFF"/>
+              <line x1="664" y1="0" x2="580" y2="480" stroke="#0A0A0A" stroke-width="3"/>
+              <line x1="680" y1="0" x2="596" y2="480" stroke="#0A0A0A" stroke-width="3"/>
+            </svg>
+
+            <!-- Ledakan Balon Dialog Kanan Atas -->
+            <div class="hero-burst-wrap">
+              <svg class="hero-burst-bg" viewBox="0 0 560 220" preserveAspectRatio="none" aria-hidden="true">
+                <polygon
+                  points="36,36 105,46 142,10 198,38 258,6 308,36 378,8 420,44 504,18 476,74 548,96 486,128 532,174 446,166 410,204 342,176 286,210 232,178 158,204 126,168 38,184 74,132 10,108 78,82"
+                  fill="#B91C1C"
+                  transform="translate(4, 4)"
+                />
+                <polygon
+                  points="36,36 105,46 142,10 198,38 258,6 308,36 378,8 420,44 504,18 476,74 548,96 486,128 532,174 446,166 410,204 342,176 286,210 232,178 158,204 126,168 38,184 74,132 10,108 78,82"
+                  fill="#FFFFFF"
+                  stroke="#0A0A0A"
+                  stroke-width="3.5"
+                  stroke-linejoin="miter"
+                />
+                <polygon
+                  points="46,44 109,53 144,20 198,46 256,16 306,44 374,18 414,52 492,28 467,79 532,98 476,126 518,167 439,160 406,194 342,169 286,200 234,171 163,194 132,162 51,176 84,129 25,108 87,85"
+                  fill="none"
+                  stroke="#B91C1C"
+                  stroke-width="2"
+                />
+              </svg>
+              <div class="hero-burst-content">
+                <p class="burst-headline">AROMA TERAGUNG TELAH BANGKIT!</p>
+                <p class="burst-sub">Keharuman Terlarang… Kini Dilepaskan!</p>
+                <p class="burst-notes">EAU DE PARFUM — MAWAR MERAH, KAYU GAHARU &amp; DUPA</p>
               </div>
             </div>
-            <div class="feature-item">
-              <div class="feature-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path></svg>
-              </div>
-              <div>
-                <h4>Global Sourcing</h4>
-                <p>Rare materials worldwide</p>
+
+            <!-- SFX Dramatis Gutter -->
+            <span class="manga-sfx sfx-gogogo" aria-hidden="true">DUGGG...</span>
+
+            <!-- Kotak Narasi Kanan Bawah -->
+            <div class="hero-caption-box">
+              <span class="chapter-kicker">BAB 01:</span>
+              <h1>AROMA PENUH OBSESI</h1>
+              <p>Perpaduan memikat yang diracik dalam gelap, mekar dalam cahaya.</p>
+              <div class="hero-cta-wrap">
+                <a href="#collection" class="btn-manga-cta">JELAJAHI AROMA <span aria-hidden="true">→</span></a>
+                <span class="new-starburst" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="58" height="58">
+                    <polygon points="40,2 48,18 66,10 61,28 78,34 64,46 74,64 55,60 49,78 37,63 20,74 23,55 4,50 18,37 7,20 26,23" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
+                    <text x="40" y="45" text-anchor="middle" fill="#0A0A0A" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="15" letter-spacing="0.4">BARU!</text>
+                  </svg>
+                </span>
               </div>
             </div>
           </div>
-          <a href="#collection" class="btn btn-primary" style="margin-top: 28px;">Discover The Range</a>
         </div>
-        <div class="about-image" data-reveal="right">
-          <div class="image-frame">
-            <img src="images/bottle.jpg" alt="Perfume Bottle" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80'">
-          </div>
+      </div>
+    </section>
+
+    <!-- Pembatas Bab Trapesium -->
+    <div class="manga-divider-wrap">
+      <div class="container">
+        <div class="manga-divider" data-anime-reveal="divider">
+          <h2 class="manga-divider-label">KOLEKSI PARFUM PILIHAN &bull; EDISI KHUSUS</h2>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Testimonials -->
-  <section class="section testimonials">
-    <div class="container">
-      <div class="section-head" data-reveal="fade" style="border-bottom-color: rgba(255,255,255,0.3);">
-        <span class="section-num" style="color: var(--accent);">05.</span>
-        <div class="section-title">
-          <h2 style="color: var(--paper);">Connoisseur Voices</h2>
-          <p class="section-tagline" style="color: rgba(255,255,255,0.6);">Unfiltered reviews</p>
+    <!-- Katalog Produk 3 Kolom -->
+    <section id="collection" class="manga-collection" aria-label="Koleksi parfum pilihan">
+      <div class="container">
+        <div class="manga-filter-bar">
+          <div class="filter-buttons" role="tablist" aria-label="Saring koleksi parfum">
+            <button type="button" class="manga-filter-btn active" data-filter="all" role="tab" aria-selected="true">SEMUA</button>
+            <button type="button" class="manga-filter-btn" data-filter="bestsellers" role="tab" aria-selected="false">TERLARIS</button>
+            <button type="button" class="manga-filter-btn" data-filter="Uniseks" role="tab" aria-selected="false">UNISEKS</button>
+            <button type="button" class="manga-filter-btn" data-filter="Feminin" role="tab" aria-selected="false">FEMININ</button>
+            <button type="button" class="manga-filter-btn" data-filter="Parfum" role="tab" aria-selected="false">PARFUM</button>
+            <button type="button" class="manga-filter-btn" data-filter="wishlist" role="tab" aria-selected="false">FAVORIT</button>
+          </div>
+          <p class="collection-status" id="collection-status">MENAMPILKAN 6 PARFUM</p>
+        </div>
+
+        <div class="product-grid-stage">
+          <div class="anime-grid-slash" id="grid-slash-fx" aria-hidden="true"></div>
+          <div class="product-grid">
+            <!-- Diisi dinamis oleh js/main.js -->
+          </div>
         </div>
       </div>
-      <div class="testimonial-grid" data-reveal="stagger">
-        <div class="testimonial-card" data-reveal="fade">
-          <p class="testimonial-text">"Noir Éternel is a statement, not a scent. It refuses to disappear."</p>
-          <div class="testimonial-author">
-            <span class="author-top"></span>
-            <div class="author-info">
-              <h4>Eleanor R.</h4>
-              <p>Brand Director</p>
+    </section>
+
+    <!-- Bab Karakter Aroma -->
+    <section id="fragrance-notes" class="manga-notes-section" aria-label="Karakter aroma parfum">
+      <div class="manga-divider-wrap">
+        <div class="container">
+          <div class="manga-divider" data-anime-reveal="divider">
+            <h2 class="manga-divider-label">KARAKTER AROMA &bull; CATATAN WANGI</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="notes-grid">
+          <button type="button" class="note-panel manga-screentone" data-anime-reveal="panel" data-note-filter="Feminin">
+            <span class="note-index">CATATAN 01</span>
+            <h3>FLORAL &amp; MADU</h3>
+            <p class="note-sub">KELEMBUTAN BUNGA &bull; FEMININ</p>
+            <span class="note-detail">Sedap Malam, Iris Florence, Bunga Wijaya Kusuma</span>
+          </button>
+          <button type="button" class="note-panel manga-speedlines-diag" data-anime-reveal="panel" data-note-filter="Parfum">
+            <span class="note-index">CATATAN 02</span>
+            <h3>GAHARU &amp; AMBER HITAM</h3>
+            <p class="note-sub">KEHARUMAN KELAM &bull; EKSTRAK</p>
+            <span class="note-detail">Kayu Gaharu Langka, Kapulaga, Kulit Asap</span>
+          </button>
+          <button type="button" class="note-panel manga-screentone" data-anime-reveal="panel" data-note-filter="Uniseks">
+            <span class="note-index">CATATAN 03</span>
+            <h3>SAFRON &amp; VANILA</h3>
+            <p class="note-sub">PANCARAN EMAS &bull; UNISEKS</p>
+            <span class="note-detail">Bergamot Mediterania, Safron Hangat, Musk</span>
+          </button>
+          <button type="button" class="note-panel manga-speedlines-diag" data-anime-reveal="panel" data-note-filter="bestsellers">
+            <span class="note-index">CATATAN 04</span>
+            <h3>ARSIP PILIHAN</h3>
+            <p class="note-sub">KOLEKSI TERLARIS &bull; REKOMENDASI</p>
+            <span class="note-detail">Karya favorit kolektor &amp; edisi unggulan</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab Arsip Atelier & Buletin -->
+    <section id="atelier" class="manga-atelier-section" aria-label="Arsip Atelier RapsDcant">
+      <div class="manga-divider-wrap">
+        <div class="container">
+          <div class="manga-divider" data-anime-reveal="divider">
+            <h2 class="manga-divider-label">ARSIP ATELIER &bull; KISAH RAPSDCANT</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="atelier-spread" data-anime-reveal="panel">
+          <article class="atelier-story-panel">
+            <span class="chapter-kicker">BAB 02: ATELIER RAPSDCANT</span>
+            <h3>DIRACIK UNTUK PENIKMAT WEWANGIAN MODERN</h3>
+            <p>
+              Didirikan pada 2024, RapsDcant merancang parfum layaknya panel tinta manga: ekstraksi botani murni, konsentrasi minyak tinggi, dan jejak aroma tegas yang bertahan dari senja hingga fajar.
+            </p>
+            <div class="atelier-metrics">
+              <div class="metric-cell">
+                <span class="metric-num">06</span>
+                <span class="metric-label">AROMA IKONIK</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-num">12+</span>
+                <span class="metric-label">NEGARA SUMBER</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-num">100%</span>
+                <span class="metric-label">BEBAS UJI HEWAN</span>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="testimonial-card" data-reveal="fade">
-          <p class="testimonial-text">"Lumière Dorée captured my essence perfectly. My signature, forever."</p>
-          <div class="testimonial-author">
-            <span class="author-top"></span>
-            <div class="author-info">
-              <h4>Marcus T.</h4>
-              <p>Creative Director</p>
+          </article>
+
+          <aside class="atelier-newsletter-panel manga-screentone" id="newsletter">
+            <div class="newsletter-card">
+              <span class="chapter-kicker">BULETIN BAB TERBARU</span>
+              <h3>GABUNG LINGKARAN EKSKLUSIF</h3>
+              <p>Dapatkan kabar rilis bab baru, kuota botol terbatas, dan undangan uji coba sampel.</p>
+              <form class="newsletter-form">
+                <input type="email" placeholder="email@anda.com" aria-label="Alamat email untuk buletin" required>
+                <button type="submit">LANGGANAN</button>
+              </form>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Newsletter -->
-  <section class="section newsletter">
-    <div class="container">
-      <div class="newsletter-content" data-reveal="zoom">
-        <h2>Join The Circle</h2>
-        <p class="section-tagline" style="margin-bottom: 24px;">Early access · Sample drops · No spam</p>
-        <form class="newsletter-form">
-          <input type="email" placeholder="your@email.com" required>
-          <button type="submit">Subscribe</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <h3>RapsD<span>cant</span></h3>
-          <p>Luxury fragrance for the modern connoisseur. Composed with intent.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="#collection">All Products</a></li>
-            <li><a href="#gallery">Collections</a></li>
-            <li><a href="#">Bestsellers</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Atelier</h4>
-          <ul>
-            <li><a href="#atelier">Our Story</a></li>
-            <li><a href="#">Craftsmanship</a></li>
-            <li><a href="#">Sustainability</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Help</h4>
-          <ul>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="#">Shipping</a></li>
-            <li><a href="#">Returns</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2024 RapsDcant. All rights reserved.</span>
-        <span>Made with intent.</span>
-      </div>
+  <!-- Footer Kolofon Manga -->
+  <footer class="manga-footer">
+    <div class="container footer-colophon">
+      <span>EDISI 01 / HALAMAN 01</span>
+      <span class="dot" aria-hidden="true">&bull;</span>
+      <span>&copy; 2024 RAPSDCANT</span>
+      <span class="dot" aria-hidden="true">&bull;</span>
+      <button type="button" class="footer-link-btn" data-info-modal="terms">SYARAT &amp; KETENTUAN</button>
+      <span class="dot" aria-hidden="true">&bull;</span>
+      <button type="button" class="footer-link-btn" data-info-modal="privacy">PRIVASI</button>
+      <span class="dot" aria-hidden="true">&bull;</span>
+      <a href="#newsletter" class="footer-link-btn">DAFTAR BULETIN</a>
     </div>
   </footer>
 
-  <!-- Cart Modal -->
-  <div class="cart-backdrop"></div>
-  <div class="cart-modal">
-    <div class="cart-header">
-      <h3>Your Cart</h3>
-      <button class="cart-close">&times;</button>
+  <!-- Laci Keranjang Belanja -->
+  <div class="cart-backdrop" aria-hidden="true"></div>
+  <aside class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div class="cart-header manga-screentone">
+      <div>
+        <span class="modal-kicker">TAS BELANJA</span>
+        <h3 id="cart-modal-title">KERANJANG ANDA</h3>
+      </div>
+      <button type="button" class="cart-close" aria-label="Tutup keranjang">&times;</button>
     </div>
     <div class="cart-items">
-      <div class="empty-cart">Your cart is empty.</div>
+      <div class="empty-cart">Keranjang Anda masih kosong.</div>
     </div>
     <div class="cart-footer">
       <div class="cart-total">
-        <span>Total</span>
-        <span>$0.00</span>
+        <span>TOTAL</span>
+        <span>Rp 0</span>
       </div>
-      <button class="btn btn-primary" style="width: 100%">Checkout</button>
+      <button type="button" class="btn-manga-cta cart-checkout-btn">BAYAR SEKARANG →</button>
+    </div>
+  </aside>
+
+  <!-- Modal Pratinjau Cepat Produk -->
+  <div class="quickview-backdrop" aria-hidden="true"></div>
+  <div class="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="quickview-title">
+    <button type="button" class="modal-close-btn" id="quickview-close" aria-label="Tutup detail produk">&times;</button>
+    <div class="quickview-body" id="quickview-body"></div>
+  </div>
+
+  <!-- Modal Masuk / Daftar -->
+  <div class="auth-backdrop" aria-hidden="true"></div>
+  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <button type="button" class="modal-close-btn" id="auth-close" aria-label="Tutup akses anggota">&times;</button>
+    <div class="auth-modal-inner">
+      <span class="chapter-kicker">AKSES ANGGOTA &bull; KLUB RAPSDCANT</span>
+      <h3 id="auth-modal-title">MASUK / DAFTAR RAPSDCANT</h3>
+      <p class="modal-sub">Simpan parfum favorit Anda, ikuti rilis bab baru, dan jadwalkan konsultasi pribadi.</p>
+      <form class="manga-auth-form" id="auth-form">
+        <label for="auth-email" class="sr-only">Alamat Email</label>
+        <input id="auth-email" type="email" placeholder="anggota@rapsdcant.com" required>
+        <label for="auth-password" class="sr-only">Kata Sandi</label>
+        <input id="auth-password" type="password" placeholder="Kata Sandi" required>
+        <button type="submit" class="btn-manga-cta">MASUK KE ATELIER →</button>
+      </form>
     </div>
   </div>
 
-  <div class="toast"></div>
+  <!-- Modal Syarat & Privasi -->
+  <div class="info-backdrop" aria-hidden="true"></div>
+  <div class="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <button type="button" class="modal-close-btn" id="info-close" aria-label="Tutup pemberitahuan">&times;</button>
+    <div class="info-modal-inner">
+      <span class="chapter-kicker" id="info-modal-kicker">CATATAN KOLOFON</span>
+      <h3 id="info-modal-title">SYARAT &amp; KETENTUAN</h3>
+      <p id="info-modal-text"></p>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
-  <script src="reveal-animations.js" defer></script>
+  <script src="js/reveal-animations.js" defer></script>
 </body>
 </html>

@@ -1,283 +1,608 @@
-// RapsDcant — Brutalist Interactive System
-
 document.addEventListener("DOMContentLoaded", () => {
-  let cart = [];
-
+  const CART_KEY = "rapsdcant_cart";
+  const WISHLIST_KEY = "rapsdcant_wishlist";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const supportsPassive = (() => { try { window.addEventListener('t', null, {passive:true}); return true; } catch(e){ return false; } })();
 
-  /* ==========================================================================
-     Smooth Scroll (lerp-based inertia, no external lib)
-     ========================================================================== */
-  function initSmoothScroll() {
-    if (reducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
+  let cart = loadStorage(CART_KEY, []);
+  let wishlist = loadStorage(WISHLIST_KEY, []);
+  let allProducts = [];
+  let activeFilter = "all";
+  let searchQuery = "";
+  let toastTimer = null;
 
-    // Intercept anchor links -> smooth scroll to target with lerp
-    document.documentElement.style.scrollBehavior = "auto";
-    const nav = document.querySelector(".nav-menu");
-
-    document.querySelectorAll('a[href^="#"]').forEach((a) => {
-      a.addEventListener("click", (e) => {
-        const id = a.getAttribute("href");
-        if (id.length < 2) return;
-        const target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        const headerOffset = document.querySelector("header")?.offsetHeight || 0;
-        const y = target.getBoundingClientRect().top + window.scrollY - headerOffset - 12;
-        window.__smoothScrollTo(y);
-        nav?.classList.remove("active");
-        document.querySelector(".menu-toggle")?.classList.remove("active");
-      });
-    });
-
-    // Lerp loop
-    let target = window.scrollY;
-    let current = window.scrollY;
-    let raf = null;
-
-    const ease = 0.09; // lower = smoother/slower
-
-    function loop() {
-      const delta = target - current;
-      current += delta * ease;
-      window.scrollTo(0, Math.round(current));
-      if (Math.abs(delta) > 0.5) {
-        raf = requestAnimationFrame(loop);
-      } else {
-        raf = null;
-      }
+  function loadStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
     }
+  }
 
-    window.__smoothScrollTo = (y) => {
-      target = Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
-      if (!raf) raf = requestAnimationFrame(loop);
-    };
+  function saveStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Abaikan error kuota penyimpanan
+    }
+  }
 
-    // Keep lerp in sync with native scroll (wheel/keyboard/scrollbar)
-    window.addEventListener("scroll", () => {
-      if (raf) return; // ignore while animating
-      target = window.scrollY;
-      current = window.scrollY;
-    }, { passive: true });
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-    // Cancel animation on user input
-    ["wheel", "touchstart", "keydown"].forEach((ev) => {
-      window.addEventListener(ev, () => {
-        if (raf) { cancelAnimationFrame(raf); raf = null; }
-      }, { passive: true });
+  function formatRupiah(amount) {
+    return `Rp ${Number(amount || 0).toLocaleString("id-ID")}`;
+  }
+
+  function showToast(message) {
+    const toast = document.querySelector(".toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("active");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("active"), 2900);
+  }
+
+  // Tirai Pembuka & Transisi Halaman Tema Anime
+  const curtain = document.querySelector("#anime-curtain");
+
+  function finishIntroReveal() {
+    document.body.classList.remove("anime-intro-pending");
+    document.body.classList.add("hero-ready");
+  }
+
+  if (reducedMotion || !curtain) {
+    curtain?.classList.add("is-hidden");
+    finishIntroReveal();
+  } else {
+    setTimeout(finishIntroReveal, 260);
+    setTimeout(() => {
+      curtain.classList.remove("is-opening");
+      curtain.classList.add("is-hidden");
+    }, 820);
+  }
+
+  window.addEventListener("pageshow", () => {
+    if (curtain) {
+      curtain.classList.remove("is-closing", "is-opening");
+      curtain.classList.add("is-hidden");
+    }
+    finishIntroReveal();
+  });
+
+  document.querySelectorAll("a[data-page-transition]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (reducedMotion || !curtain || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const href = link.getAttribute("href");
+      if (!href) return;
+      e.preventDefault();
+      curtain.classList.remove("is-hidden", "is-opening");
+      curtain.classList.add("is-closing");
+      setTimeout(() => {
+        window.location.href = href;
+      }, 310);
     });
-  }
+  });
 
-  setTimeout(function () {
-    // Position helper for scroll progress + parallax (single passive scroll listener)
-    const updateScroll = () => {
-      const y = window.scrollY;
-
-      // Progress bar
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = `${docHeight > 0 ? (y / docHeight) * 100 : 0}%`;
-
-      // Hero parallax
-      const heroBg = document.querySelector(".hero-bg");
-      if (heroBg) heroBg.style.transform = `scale(1.1) translateY(${y * 0.25}px)`;
-    };
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    updateScroll();
-  }, 0);
-
-  /* ---------- Scroll progress bar ---------- */
-  const progress = document.createElement("div");
-  progress.className = "scroll-progress";
-  document.body.appendChild(progress);
-  if (reducedMotion) progress.style.display = "none";
-
-  window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    progress.style.width = `${scrollPercent}%`;
-  }, { passive: true });
-
-  /* ---------- Magnetic buttons ---------- */
-  function initMagnetic() {
-    if (reducedMotion) return;
-    document.querySelectorAll(".magnetic").forEach((btn) => {
-      btn.addEventListener("mousemove", (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transition = "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)";
-        btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
-      });
-      btn.addEventListener("mouseleave", () => {
-        btn.style.transition = "transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)";
-        btn.style.transform = "translate(0, 0)";
-      });
-    });
-  }
-
-  /* ---------- 3D tilt on cards ---------- */
-  function bindTiltToCards(scope) {
-    if (reducedMotion) return;
-    const cards = (scope || document).querySelectorAll(".product-card, .category-item, .testimonial-card");
-    cards.forEach((card) => {
-      if (card.dataset.tiltBound) return;
-      card.dataset.tiltBound = "1";
-      card.classList.add("tilt");
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        const rx = (py - 0.5) * -6;
-        const ry = (px - 0.5) * 6;
-        card.style.transform = `perspective(900px) translate(-6px, -6px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-  }
-
-  function initTilt() {
-    if (!reducedMotion) bindTiltToCards(document);
-  }
-
-  // Mobile menu toggle
+  // Menu Mobile
   const menuToggle = document.querySelector(".menu-toggle");
   const navMenu = document.querySelector(".nav-menu");
 
-  if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", () => {
-      navMenu.classList.toggle("active");
-      menuToggle.classList.toggle("active");
-    });
+  function setMenuOpen(open) {
+    if (!menuToggle || !navMenu) return;
+    navMenu.classList.toggle("active", open);
+    menuToggle.classList.toggle("active", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
   }
 
-  // Sticky header
-  const header = document.querySelector("header");
-  const onHeaderScroll = () => {
-    if (window.scrollY > 50) {
-      header?.classList.add("scrolled");
-    } else {
-      header?.classList.remove("scrolled");
-    }
-  };
-  window.addEventListener("scroll", onHeaderScroll, { passive: true });
+  menuToggle?.addEventListener("click", () => {
+    setMenuOpen(!navMenu.classList.contains("active"));
+  });
 
-  // Cart modal
+  navMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  // Laci Keranjang Belanja
   const cartIcon = document.querySelector(".cart");
   const cartModal = document.querySelector(".cart-modal");
   const cartBackdrop = document.querySelector(".cart-backdrop");
   const cartClose = document.querySelector(".cart-close");
+  const cartCheckoutBtn = document.querySelector(".cart-checkout-btn");
 
-  function toggleCart() {
-    cartModal?.classList.toggle("active");
-    cartBackdrop?.classList.toggle("active");
+  function setCartOpen(open) {
+    cartModal?.classList.toggle("active", open);
+    cartBackdrop?.classList.toggle("active", open);
+    cartBackdrop?.setAttribute("aria-hidden", String(!open));
   }
 
-  cartIcon?.addEventListener("click", toggleCart);
-  cartClose?.addEventListener("click", toggleCart);
-  cartBackdrop?.addEventListener("click", toggleCart);
+  cartIcon?.addEventListener("click", () => setCartOpen(true));
+  cartClose?.addEventListener("click", () => setCartOpen(false));
+  cartBackdrop?.addEventListener("click", () => setCartOpen(false));
 
-  // Toast
-  function showToast(message) {
-    const toast = document.querySelector(".toast");
-    if (toast) {
-      toast.textContent = message;
-      toast.classList.add("active");
-      setTimeout(() => toast.classList.remove("active"), 3000);
+  cartCheckoutBtn?.addEventListener("click", () => {
+    if (cart.length === 0) {
+      showToast("Keranjang masih kosong. Pilih parfum terlebih dahulu.");
+      return;
+    }
+    const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cart = [];
+    saveStorage(CART_KEY, cart);
+    updateCartUI();
+    setCartOpen(false);
+    showToast(`Pesanan untuk ${totalCount} botol parfum telah diterima. Terima kasih.`);
+  });
+
+  // Efek Dampak Komik Saat Menambah Produk
+  function spawnFloatingImpact(triggerEl) {
+    if (reducedMotion || !triggerEl) return;
+    const rect = triggerEl.getBoundingClientRect();
+    const pop = document.createElement("span");
+    pop.className = "anime-float-pop";
+    pop.textContent = "+1!";
+    pop.style.left = `${rect.left + rect.width / 2}px`;
+    pop.style.top = `${rect.top - 6}px`;
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 580);
+  }
+
+  function triggerCartBadgePop() {
+    if (reducedMotion) return;
+    const badge = document.querySelector(".cart-count");
+    if (!badge) return;
+    badge.classList.remove("cart-pop");
+    void badge.offsetWidth;
+    badge.classList.add("cart-pop");
+  }
+
+  function triggerGridSlash() {
+    if (reducedMotion) return;
+    const slashEl = document.querySelector("#grid-slash-fx");
+    if (!slashEl) return;
+    slashEl.classList.remove("is-slashing");
+    void slashEl.offsetWidth;
+    slashEl.classList.add("is-slashing");
+    setTimeout(() => slashEl.classList.remove("is-slashing"), 360);
+  }
+
+  // Modal Pratinjau Cepat
+  const quickviewModal = document.querySelector(".quickview-modal");
+  const quickviewBackdrop = document.querySelector(".quickview-backdrop");
+  const quickviewClose = document.querySelector("#quickview-close");
+  const quickviewBody = document.querySelector("#quickview-body");
+
+  function setQuickviewOpen(open) {
+    quickviewModal?.classList.toggle("active", open);
+    quickviewBackdrop?.classList.toggle("active", open);
+    quickviewBackdrop?.setAttribute("aria-hidden", String(!open));
+  }
+
+  quickviewClose?.addEventListener("click", () => setQuickviewOpen(false));
+  quickviewBackdrop?.addEventListener("click", () => setQuickviewOpen(false));
+
+  function openQuickview(id) {
+    const product = allProducts.find((p) => p.id === id);
+    if (!product || !quickviewBody) return;
+    const idr = product.priceIdr || Math.round(product.price * 15000);
+    quickviewBody.innerHTML = `
+      <div class="quickview-grid">
+        <div class="quickview-art ${getPanelBgClass(product.panelStyle)}">
+          <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">
+        </div>
+        <div class="quickview-details">
+          <span class="chapter-kicker">${escapeHtml(product.number || "01")} &bull; ${escapeHtml(product.concentration)} &bull; ${escapeHtml(product.volume || "50ml")}</span>
+          <h3 id="quickview-title">${escapeHtml(product.name)} &bull; ${escapeHtml(product.idSubtitle || "")}</h3>
+          <div class="star-row" aria-label="Peringkat ${product.rating} dari 5">
+            ${renderMangaStars(product.rating)}
+            <span class="quickview-rating-text">${product.rating} (${product.reviews} ulasan)</span>
+          </div>
+          <p class="product-price quickview-price">${formatRupiah(idr)}</p>
+          <p class="quickview-desc">${escapeHtml(product.description)}</p>
+          <div class="quickview-notes">${escapeHtml(product.notes)}</div>
+          <button type="button" class="btn-manga-cta" id="quickview-add-btn">TAMBAH KE KERANJANG →</button>
+        </div>
+      </div>
+    `;
+    quickviewBody.querySelector("#quickview-add-btn")?.addEventListener("click", (e) => {
+      spawnFloatingImpact(e.currentTarget);
+      addToCart(product);
+      setQuickviewOpen(false);
+      setCartOpen(true);
+    });
+    setQuickviewOpen(true);
+  }
+
+  // Modal Masuk / Daftar
+  const authBtn = document.querySelector("#open-auth-btn");
+  const authModal = document.querySelector(".auth-modal");
+  const authBackdrop = document.querySelector(".auth-backdrop");
+  const authClose = document.querySelector("#auth-close");
+  const authForm = document.querySelector("#auth-form");
+
+  function setAuthOpen(open) {
+    authModal?.classList.toggle("active", open);
+    authBackdrop?.classList.toggle("active", open);
+    authBackdrop?.setAttribute("aria-hidden", String(!open));
+  }
+
+  authBtn?.addEventListener("click", () => setAuthOpen(true));
+  authClose?.addEventListener("click", () => setAuthOpen(false));
+  authBackdrop?.addEventListener("click", () => setAuthOpen(false));
+
+  authForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const emailInput = authForm.querySelector("input[type='email']");
+    const email = emailInput ? emailInput.value.trim() : "Anggota";
+    setAuthOpen(false);
+    authForm.reset();
+    showToast(`Berhasil masuk sebagai ${email}.`);
+  });
+
+  // Modal Syarat & Privasi
+  const infoModal = document.querySelector(".info-modal");
+  const infoBackdrop = document.querySelector(".info-backdrop");
+  const infoClose = document.querySelector("#info-close");
+  const infoTitle = document.querySelector("#info-modal-title");
+  const infoText = document.querySelector("#info-modal-text");
+
+  const INFO_COPY = {
+    terms: {
+      title: "SYARAT & KETENTUAN LAYANAN",
+      text: "Seluruh parfum RapsDcant diracik dalam jumlah terbatas. Pemrosesan pesanan berlangsung 2–3 hari kerja dengan layanan pengiriman internasional."
+    },
+    privacy: {
+      title: "KEBIJAKAN PRIVASI ATELIER",
+      text: "Daftar keranjang dan favorit Anda tersimpan aman secara lokal di peramban Anda. Data konsultasi dan buletin hanya digunakan untuk korespondensi resmi RapsDcant."
+    }
+  };
+
+  function setInfoOpen(open) {
+    infoModal?.classList.toggle("active", open);
+    infoBackdrop?.classList.toggle("active", open);
+    infoBackdrop?.setAttribute("aria-hidden", String(!open));
+  }
+
+  document.querySelectorAll("[data-info-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-info-modal");
+      const entry = INFO_COPY[key];
+      if (!entry || !infoTitle || !infoText) return;
+      infoTitle.textContent = entry.title;
+      infoText.textContent = entry.text;
+      setInfoOpen(true);
+    });
+  });
+
+  infoClose?.addEventListener("click", () => setInfoOpen(false));
+  infoBackdrop?.addEventListener("click", () => setInfoOpen(false));
+
+  // Tombol Escape menutup semua dialog/laci/menu
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    setCartOpen(false);
+    setQuickviewOpen(false);
+    setAuthOpen(false);
+    setInfoOpen(false);
+    setMenuOpen(false);
+  });
+
+  // Favorit / Wishlist
+  function updateWishlistUI() {
+    const countEl = document.querySelector(".wishlist-count");
+    const toggleBtn = document.querySelector("#wishlist-toggle");
+    if (countEl) {
+      countEl.textContent = String(wishlist.length);
+      countEl.hidden = wishlist.length === 0;
+    }
+    toggleBtn?.classList.toggle("is-active", activeFilter === "wishlist");
+  }
+
+  function toggleWishlistItem(id, btnEl) {
+    const exists = wishlist.includes(id);
+    if (exists) {
+      wishlist = wishlist.filter((item) => item !== id);
+      showToast("Dihapus dari daftar favorit.");
+    } else {
+      wishlist.push(id);
+      showToast("Disimpan ke daftar favorit.");
+    }
+    saveStorage(WISHLIST_KEY, wishlist);
+    updateWishlistUI();
+    applyFiltersAndRender(false);
+    if (!reducedMotion && btnEl) {
+      const updated = document.querySelector(`.card-wishlist-btn[data-wishlist-id="${id}"]`);
+      updated?.classList.add("heart-pop");
     }
   }
 
-  // Load & render products
+  document.querySelector("#wishlist-toggle")?.addEventListener("click", () => {
+    if (!document.querySelector(".product-grid")) {
+      window.location.href = "index.html?filter=wishlist#collection";
+      return;
+    }
+    setActiveFilter(activeFilter === "wishlist" ? "all" : "wishlist");
+    document.querySelector("#collection")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Helper Render Kartu
+  function getPanelBgClass(styleName) {
+    if (styleName === "halftone") return "panel-bg-halftone";
+    if (styleName === "wind") return "panel-bg-wind";
+    return "panel-bg-speedlines";
+  }
+
+  function renderMangaStars(rating) {
+    const filled = Math.round(Number(rating) || 4);
+    let stars = "";
+    for (let i = 1; i <= 5; i += 1) {
+      const fill = i <= filled ? "#0A0A0A" : "#FFFFFF";
+      stars += `<svg width="13" height="13" viewBox="0 0 24 24" fill="${fill}" stroke="#0A0A0A" stroke-width="2" aria-hidden="true"><polygon points="12,2 15.1,8.6 22.3,9.6 17,14.6 18.3,21.8 12,18.3 5.7,21.8 7,14.6 1.7,9.6 8.9,8.6"/></svg>`;
+    }
+    return stars;
+  }
+
   function loadProducts() {
     const grid = document.querySelector(".product-grid");
     if (!grid) return;
 
-    grid.innerHTML = Array.from({ length: 6 }).map(() => `
+    grid.innerHTML = Array.from({ length: 6 })
+      .map(
+        () => `
       <div class="product-card skeleton-card">
-        <div class="product-image"></div>
+        <div class="product-art-panel"></div>
         <div class="product-info">
           <div class="skeleton-line title"></div>
           <div class="skeleton-line price"></div>
-          <div class="skeleton-line btn"></div>
         </div>
-      </div>
-    `).join("");
+      </div>`
+      )
+      .join("");
 
     fetch("data/products.json")
-      .then(res => res.json())
-      .then(data => renderProducts(data.products))
-      .catch(err => console.error("Error loading products:", err));
+      .then((res) => {
+        if (!res.ok) throw new Error("Gagal memuat katalog");
+        return res.json();
+      })
+      .then((data) => {
+        allProducts = Array.isArray(data.products) ? data.products : [];
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get("q");
+        const f = params.get("filter");
+        if (q) {
+          searchQuery = q.trim();
+          const searchInput = document.querySelector("#product-search");
+          if (searchInput) searchInput.value = searchQuery;
+        }
+        if (f) {
+          activeFilter = f;
+        }
+        syncFilterButtons();
+        updateWishlistUI();
+        applyFiltersAndRender(false);
+      })
+      .catch((err) => {
+        console.error("Error memuat produk:", err);
+        grid.innerHTML = `<div class="empty-filter-state"><p>Gagal memuat katalog parfum.</p></div>`;
+      });
   }
 
-  function renderProducts(products) {
+  function applyFiltersAndRender(withSlash = true) {
     const grid = document.querySelector(".product-grid");
+    const statusEl = document.querySelector("#collection-status");
     if (!grid) return;
 
-    grid.innerHTML = products.map(product => `
-      <article class="product-card" data-reveal="zoom">
-        <div class="product-image">
-          <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80'">
-          <span class="product-badge">${product.concentration}</span>
-          <div class="product-glass">
-            <a onclick="quickAdd(${product.id})">Add To Cart</a>
-          </div>
-        </div>
-        <div class="product-info">
-          <h3>${product.name}</h3>
-          <div class="product-meta">
-            <span class="product-price">$${product.price.toFixed(2)}</span>
-            <span class="product-rating">★ ${product.rating}</span>
-          </div>
-          <button class="btn btn-primary" onclick="quickAdd(${product.id})">View Details</button>
-        </div>
-      </article>
-    `).join("");
+    if (withSlash) triggerGridSlash();
 
-    // Re-run reveal observer for new nodes
-    const newEls = grid.querySelectorAll("[data-reveal]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    newEls.forEach(el => observer.observe(el));
+    const query = searchQuery.toLowerCase();
+    const filtered = allProducts.filter((product) => {
+      const matchesFilter =
+        activeFilter === "all" ||
+        (activeFilter === "bestsellers" && Boolean(product.bestSeller)) ||
+        (activeFilter === "wishlist" && wishlist.includes(product.id)) ||
+        product.gender === activeFilter ||
+        (activeFilter === "Parfum" && product.concentration.toLowerCase().includes("parfum"));
 
-    bindTiltToCards(grid);
+      if (!matchesFilter) return false;
+      if (!query) return true;
+
+      const haystack = `${product.name} ${product.idSubtitle || ""} ${product.concentration} ${product.gender} ${product.notes} ${product.description}`.toLowerCase();
+      return haystack.includes(query);
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `MENAMPILKAN ${filtered.length} DARI ${allProducts.length} PARFUM`;
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-filter-state">
+          <p>Tidak ada parfum yang sesuai dengan pencarian${searchQuery ? ` "${escapeHtml(searchQuery)}"` : ""}.</p>
+          <button type="button" class="btn-manga-cta" id="reset-filters-btn">ATUR ULANG FILTER</button>
+        </div>
+      `;
+      grid.querySelector("#reset-filters-btn")?.addEventListener("click", () => {
+        searchQuery = "";
+        const searchInput = document.querySelector("#product-search");
+        if (searchInput) searchInput.value = "";
+        setActiveFilter("all");
+      });
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((product, index) => {
+        const idr = product.priceIdr || Math.round(product.price * 15000);
+        const isSaved = wishlist.includes(product.id);
+        const badgeHtml = product.bestSeller
+          ? `<div class="bestseller-badge"><span>TERLARIS</span><small>PILIHAN</small></div>`
+          : "";
+        const staggerDelay = (index % 3) * 75;
+
+        return `
+        <article class="product-card" data-product-id="${product.id}" data-anime-reveal="card" style="transition-delay:${staggerDelay}ms">
+          <div class="product-art-panel ${getPanelBgClass(product.panelStyle)}" data-quickview="${product.id}">
+            <button
+              type="button"
+              class="card-wishlist-btn ${isSaved ? "is-saved" : ""}"
+              data-wishlist-id="${product.id}"
+              aria-label="${isSaved ? "Hapus dari favorit" : "Simpan ke favorit"}"
+              aria-pressed="${isSaved}"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 21s-7.5-4.7-9.5-9.2C.9 8.2 3.1 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 3.7 0 5.9 3.7 4.3 7.3C19.5 16.3 12 21 12 21z"/>
+              </svg>
+            </button>
+            ${badgeHtml}
+            <img src="${escapeHtml(product.image)}" alt="Ilustrasi botol parfum ${escapeHtml(product.name)}" loading="lazy">
+          </div>
+          <div class="product-info">
+            <button type="button" class="product-title-btn" data-quickview="${product.id}">
+              ${escapeHtml(product.number || String(product.id).padStart(2, "0"))} &bull; ${escapeHtml(product.name)} &bull; ${escapeHtml(product.idSubtitle || "")}
+            </button>
+            <p class="product-sub">${escapeHtml(product.concentration)} - ${escapeHtml(product.volume || "50ml")}</p>
+            <div class="product-bottom-row">
+              <div class="product-rating-price">
+                <div class="star-row" aria-label="Peringkat ${product.rating} dari 5">
+                  ${renderMangaStars(product.rating)}
+                </div>
+                <span class="product-price">${formatRupiah(idr)}</span>
+              </div>
+              <button type="button" class="btn-add-cart" data-add-id="${product.id}">
+                <span class="speech-dots" aria-hidden="true">
+                  <svg width="26" height="19" viewBox="0 0 28 21">
+                    <path d="M4 2 H24 A2 2 0 0 1 26 4 V13 A2 2 0 0 1 24 15 H11 L6 19 L7 15 H4 A2 2 0 0 1 2 13 V4 A2 2 0 0 1 4 2 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.8"/>
+                    <circle cx="9" cy="8.5" r="1.3" fill="#0A0A0A"/>
+                    <circle cx="14" cy="8.5" r="1.3" fill="#0A0A0A"/>
+                    <circle cx="19" cy="8.5" r="1.3" fill="#0A0A0A"/>
+                  </svg>
+                </span>
+                TAMBAH KE KERANJANG
+              </button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-add-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        spawnFloatingImpact(btn);
+        window.quickAdd(Number(btn.getAttribute("data-add-id")));
+      });
+    });
+
+    grid.querySelectorAll("[data-wishlist-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleWishlistItem(Number(btn.getAttribute("data-wishlist-id")), btn);
+      });
+    });
+
+    grid.querySelectorAll("[data-quickview]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openQuickview(Number(el.getAttribute("data-quickview")));
+      });
+    });
+
+    if (typeof window.rebindReveal === "function") {
+      window.rebindReveal();
+    }
   }
 
-  // Cart helpers
+  function syncFilterButtons() {
+    document.querySelectorAll(".manga-filter-btn").forEach((btn) => {
+      const isMatch = btn.getAttribute("data-filter") === activeFilter;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+    updateWishlistUI();
+  }
+
+  function setActiveFilter(filterValue) {
+    activeFilter = filterValue;
+    syncFilterButtons();
+    applyFiltersAndRender(true);
+  }
+
+  document.querySelectorAll(".manga-filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setActiveFilter(btn.getAttribute("data-filter") || "all");
+    });
+  });
+
+  document.querySelectorAll("[data-nav-filter]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const filter = link.getAttribute("data-nav-filter");
+      if (filter && document.querySelector(".product-grid")) {
+        setActiveFilter(filter);
+        document.querySelectorAll(".nav-link").forEach((nav) => nav.classList.remove("active"));
+        link.classList.add("active");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-note-filter]").forEach((panel) => {
+    panel.addEventListener("click", () => {
+      const filter = panel.getAttribute("data-note-filter") || "all";
+      setActiveFilter(filter);
+      document.querySelector("#collection")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  const searchInput = document.querySelector("#product-search");
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      if (!document.querySelector(".product-grid")) return;
+      searchQuery = searchInput.value.trim();
+      applyFiltersAndRender(false);
+    });
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !document.querySelector(".product-grid")) {
+        e.preventDefault();
+        const q = encodeURIComponent(searchInput.value.trim());
+        window.location.href = `index.html${q ? `?q=${q}` : ""}#collection`;
+      }
+    });
+  }
+
+  // Manajemen Keranjang
   window.quickAdd = function (id) {
-    if (id != null) {
-      fetch("data/products.json")
-        .then(res => res.json())
-        .then(data => {
-          const product = data.products.find(p => p.id === id);
-          if (product) {
-            addToCart(product);
-            toggleCart();
-          }
-        });
+    if (id == null) return;
+    const found = allProducts.find((p) => p.id === id);
+    if (found) {
+      addToCart(found);
+      setCartOpen(true);
+      return;
     }
+    fetch("data/products.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const product = (data.products || []).find((p) => p.id === id);
+        if (product) {
+          addToCart(product);
+          setCartOpen(true);
+        }
+      })
+      .catch((err) => console.error("Error menambah ke keranjang:", err));
   };
 
   function addToCart(product) {
-    const existing = cart.find(item => item.id === product.id);
+    const existing = cart.find((item) => item.id === product.id);
     if (existing) {
       existing.quantity += 1;
     } else {
       cart.push({ ...product, quantity: 1 });
     }
+    saveStorage(CART_KEY, cart);
     updateCartUI();
-    showToast(`Added ${product.name}`);
+    triggerCartBadgePop();
+    showToast(`${product.name} ditambahkan ke keranjang.`);
   }
 
   function updateCartUI() {
@@ -286,66 +611,71 @@ document.addEventListener("DOMContentLoaded", () => {
     const cartTotal = document.querySelector(".cart-total span:last-child");
 
     const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const totalIdr = cart.reduce(
+      (sum, item) => sum + (item.priceIdr || Math.round(item.price * 15000)) * item.quantity,
+      0
+    );
 
-    if (cartCount) cartCount.textContent = totalCount;
-    if (cartTotal) cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+    if (cartCount) cartCount.textContent = String(totalCount);
+    if (cartTotal) cartTotal.textContent = formatRupiah(totalIdr);
 
     if (cartItems) {
       if (cart.length === 0) {
-        cartItems.innerHTML = `<div class="empty-cart">Your cart is empty.</div>`;
+        cartItems.innerHTML = `<div class="empty-cart">Keranjang Anda masih kosong.</div>`;
       } else {
-        cartItems.innerHTML = cart.map(item => `
+        cartItems.innerHTML = cart
+          .map((item) => {
+            const idr = item.priceIdr || Math.round(item.price * 15000);
+            return `
           <div class="cart-item">
-            <img src="${item.image}" alt="${item.name}" class="cart-item-image" onerror="this.src='https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=400&q=80'">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="cart-item-image">
             <div class="cart-item-info">
-              <div class="cart-item-name">${item.name}</div>
-              <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+              <div class="cart-item-name">${escapeHtml(item.name)}</div>
+              <div class="cart-item-price">${formatRupiah(idr)}</div>
               <div class="cart-item-quantity">
-                <button onclick="changeQuantity(${item.id}, -1)">−</button>
+                <button type="button" aria-label="Kurangi jumlah" data-qty-id="${item.id}" data-qty-delta="-1">−</button>
                 <span>${item.quantity}</span>
-                <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                <button type="button" aria-label="Tambah jumlah" data-qty-id="${item.id}" data-qty-delta="1">+</button>
               </div>
             </div>
-          </div>
-        `).join("");
+          </div>`;
+          })
+          .join("");
+
+        cartItems.querySelectorAll("[data-qty-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.changeQuantity(Number(btn.getAttribute("data-qty-id")), Number(btn.getAttribute("data-qty-delta")));
+          });
+        });
       }
     }
   }
 
   window.changeQuantity = function (id, delta) {
-    const item = cart.find(i => i.id === id);
-    if (item) {
-      item.quantity += delta;
-      if (item.quantity <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
-      updateCartUI();
+    const item = cart.find((entry) => entry.id === id);
+    if (!item) return;
+    item.quantity += delta;
+    if (item.quantity <= 0) {
+      cart = cart.filter((entry) => entry.id !== id);
     }
+    saveStorage(CART_KEY, cart);
+    updateCartUI();
   };
 
-  // Newsletter submit
-  const newsletterForm = document.querySelector(".newsletter-form");
-  if (newsletterForm) {
-    newsletterForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      showToast("Subscribed. Welcome to the circle.");
-      newsletterForm.reset();
-    });
-  }
+  // Formulir Buletin & Kontak
+  document.querySelector(".newsletter-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    showToast("Terima kasih! Anda telah bergabung dengan Lingkaran RapsDcant.");
+    e.currentTarget.reset();
+  });
 
-  // Contact form submit
-  const contactForm = document.querySelector(".contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      showToast("Message sent. We'll be in touch.");
-      contactForm.reset();
-    });
-  }
+  document.querySelector(".contact-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    showToast("Pesan terkirim ke tim concierge Atelier RapsDcant.");
+    e.currentTarget.reset();
+  });
 
-  initSmoothScroll();
-  initMagnetic();
-  initTilt();
+  updateCartUI();
+  updateWishlistUI();
   loadProducts();
 });

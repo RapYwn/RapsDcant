@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <pattern id="obsidian-tone" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#0A0A0A" opacity="0.55"/>
+    </pattern>
+    <pattern id="smoke-tone" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#0A0A0A" opacity="0.28"/>
+    </pattern>
+    <pattern id="cross-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 L6 0 M-1 1 L1 -1 M5 7 L7 5" stroke="#0A0A0A" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="#FFFFFF"/>
+
+  <!-- Base shadow -->
+  <ellipse cx="320" cy="422" rx="140" ry="13" fill="url(#obsidian-tone)"/>
+
+  <!-- Dramatic swirling incense smoke tendrils -->
+  <g fill="none" stroke="#0A0A0A" stroke-linecap="round">
+    <path d="M210 382 C152 350, 146 276, 198 232 C230 205, 196 142, 232 104" stroke-width="2.2"/>
+    <path d="M222 362 C172 332, 168 278, 210 242 C236 218, 214 162, 246 122" stroke-width="1.2"/>
+    <path d="M430 374 C488 338, 496 266, 444 218 C408 184, 444 128, 412 86" stroke-width="2.2"/>
+    <path d="M418 352 C470 322, 474 268, 434 228 C404 198, 428 148, 398 106" stroke-width="1.2"/>
+  </g>
+  <path d="M196 292 C170 272, 178 238, 208 228 C194 252, 198 274, 218 288 Z" fill="url(#smoke-tone)" stroke="#0A0A0A" stroke-width="1.2"/>
+  <path d="M448 278 C474 256, 466 220, 434 212 C450 236, 446 258, 428 272 Z" fill="url(#smoke-tone)" stroke="#0A0A0A" stroke-width="1.2"/>
+
+  <!-- Architectural dark obsidian monolith bottle (Ciel D'Ébène) -->
+  <g stroke="#0A0A0A" stroke-linejoin="round">
+    <!-- Stepped dark plinth -->
+    <polygon points="222,394 418,394 408,414 232,414" fill="#0A0A0A" stroke-width="2.5"/>
+    <polygon points="234,398 406,398 402,408 238,408" fill="url(#cross-hatch)" stroke="#FFFFFF" stroke-width="1"/>
+
+    <!-- Monolith main body -->
+    <polygon points="234,154 406,154 416,170 416,394 224,394 224,170" fill="#0A0A0A" stroke-width="3.2"/>
+    <!-- Left high-contrast specular panel -->
+    <polygon points="238,176 264,176 264,382 238,382" fill="#FFFFFF" stroke-width="1.8"/>
+    <polygon points="244,184 254,184 254,374 244,374" fill="url(#smoke-tone)" stroke="none"/>
+    <!-- Center stepped recess -->
+    <rect x="274" y="182" width="92" height="196" fill="#181818" stroke="#FFFFFF" stroke-width="1.5"/>
+    <!-- White architectural emblem plate -->
+    <rect x="284" y="238" width="72" height="86" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2"/>
+    <rect x="290" y="244" width="60" height="74" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+    <polygon points="320,256 332,270 320,284 308,270" fill="#0A0A0A"/>
+    <line x1="298" y1="298" x2="342" y2="298" stroke="#0A0A0A" stroke-width="2"/>
+    <line x1="305" y1="307" x2="335" y2="307" stroke="#0A0A0A" stroke-width="1.2"/>
+    <!-- Right bevel crosshatch -->
+    <polygon points="376,176 404,176 404,382 376,382" fill="url(#obsidian-tone)" stroke="#FFFFFF" stroke-width="1.2"/>
+
+    <!-- Shoulder plate -->
+    <polygon points="246,138 394,138 406,154 234,154" fill="#FFFFFF" stroke-width="2.6"/>
+    <line x1="268" y1="138" x2="262" y2="154" stroke-width="1.6"/>
+    <line x1="372" y1="138" x2="378" y2="154" stroke-width="1.6"/>
+
+    <!-- Neck ring -->
+    <rect x="288" y="120" width="64" height="18" fill="#0A0A0A" stroke-width="2.4"/>
+    <line x1="288" y1="129" x2="352" y2="129" stroke="#FFFFFF" stroke-width="1.2"/>
+
+    <!-- Heavy architectural bevel cap -->
+    <polygon points="266,64 374,64 384,78 384,120 256,120 256,78" fill="#0A0A0A" stroke-width="3"/>
+    <polygon points="268,78 292,78 292,114 268,114" fill="#FFFFFF" stroke-width="1.4"/>
+    <polygon points="300,72 340,72 340,114 300,114" fill="url(#cross-hatch)" stroke="#FFFFFF" stroke-width="1.2"/>
+    <polygon points="348,78 372,78 372,114 348,114" fill="url(#obsidian-tone)" stroke="#FFFFFF" stroke-width="1.2"/>
+  </g>
+
+  <!-- Crisp manga sparkles -->
+  <path d="M180 156 L184 168 L196 172 L184 176 L180 188 L176 176 L164 172 L176 168 Z" fill="#0A0A0A"/>
+  <path d="M464 142 L467 151 L476 154 L467 157 L464 166 L461 157 L452 154 L461 151 Z" fill="#0A0A0A"/>
+</svg>

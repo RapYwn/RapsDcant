@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <pattern id="tone-light" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#0A0A0A" opacity="0.28"/>
+    </pattern>
+    <pattern id="tone-mid" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#0A0A0A" opacity="0.45"/>
+    </pattern>
+    <pattern id="hatch-vert" width="5" height="10" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="0" x2="2" y2="10" stroke="#0A0A0A" stroke-width="0.9" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="#FFFFFF"/>
+
+  <!-- Ground shadow stipple -->
+  <ellipse cx="320" cy="422" rx="145" ry="14" fill="url(#tone-mid)"/>
+  <ellipse cx="320" cy="420" rx="108" ry="8" fill="#0A0A0A" opacity="0.18"/>
+
+  <!-- Mist wisps -->
+  <path d="M170 305 C140 275, 165 235, 196 225 C175 250, 178 278, 206 296 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+  <path d="M465 265 C500 235, 480 185, 444 176 C470 202, 466 232, 438 256 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+
+  <!-- Sleek tall rectangular apothecary flacon (Vapeur D'Iris) -->
+  <g stroke="#0A0A0A" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Base pedestal -->
+    <polygon points="242,395 398,395 392,414 248,414" fill="#FFFFFF" stroke-width="3"/>
+    <polygon points="250,400 390,400 387,409 253,409" fill="url(#tone-mid)" stroke-width="1.2"/>
+
+    <!-- Outer glass body -->
+    <rect x="242" y="168" width="156" height="227" fill="#FFFFFF" stroke-width="3.2"/>
+    <!-- Left bevel facet -->
+    <polygon points="242,168 262,178 262,385 242,395" fill="url(#hatch-vert)" stroke-width="1.8"/>
+    <!-- Right bevel facet -->
+    <polygon points="398,168 378,178 378,385 398,395" fill="url(#tone-mid)" stroke-width="1.8"/>
+    <!-- Inner glass cavity -->
+    <rect x="262" y="182" width="116" height="200" fill="#FFFFFF" stroke-width="1.6"/>
+    <!-- Liquid fill -->
+    <path d="M262 246 Q320 253 378 246 L378 382 L262 382 Z" fill="url(#tone-light)" stroke-width="1.4"/>
+    <path d="M262 246 Q320 239 378 246" fill="none" stroke-width="1.4"/>
+    <!-- Dip tube -->
+    <line x1="320" y1="168" x2="314" y2="376" stroke-width="1.8" opacity="0.7"/>
+    <!-- Specular vertical glass shine -->
+    <polygon points="274,192 284,192 284,372 274,372" fill="#FFFFFF" stroke="none"/>
+    <line x1="274" y1="196" x2="274" y2="368" stroke-width="1.2"/>
+
+    <!-- Minimalist manga label -->
+    <rect x="278" y="266" width="84" height="72" fill="#FFFFFF" stroke-width="2.2"/>
+    <rect x="283" y="271" width="74" height="62" fill="none" stroke-width="1"/>
+    <line x1="294" y1="290" x2="346" y2="290" stroke-width="2"/>
+    <line x1="300" y1="302" x2="340" y2="302" stroke-width="1.4"/>
+    <line x1="296" y1="316" x2="344" y2="316" stroke-width="1.2"/>
+
+    <!-- Neck collar -->
+    <rect x="292" y="138" width="56" height="30" fill="#FFFFFF" stroke-width="2.6"/>
+    <rect x="292" y="148" width="56" height="8" fill="url(#tone-mid)" stroke-width="1.4"/>
+    <line x1="302" y1="138" x2="302" y2="168" stroke-width="1.1"/>
+    <line x1="338" y1="138" x2="338" y2="168" stroke-width="1.1"/>
+
+    <!-- Faceted rectangular crystal cap -->
+    <polygon points="276,66 364,66 372,78 372,132 364,138 276,138 268,132 268,78" fill="#FFFFFF" stroke-width="3"/>
+    <polygon points="276,66 290,82 290,124 276,138 268,132 268,78" fill="url(#tone-mid)" stroke-width="1.5"/>
+    <polygon points="364,66 350,82 350,124 364,138 372,132 372,78" fill="url(#hatch-vert)" stroke-width="1.5"/>
+    <rect x="290" y="82" width="60" height="42" fill="#FFFFFF" stroke-width="1.5"/>
+  </g>
+
+  <!-- Inked Iris flower stem curving beside bottle -->
+  <g stroke="#0A0A0A" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M188 416 C192 360, 205 310, 212 246" fill="none" stroke-width="3"/>
+    <path d="M194 395 C166 356, 158 318, 168 276 C178 316, 186 356, 198 386 Z" fill="url(#tone-light)" stroke-width="2"/>
+    <path d="M198 408 C218 372, 224 338, 222 308 C214 336, 208 368, 198 408 Z" fill="#FFFFFF" stroke-width="2"/>
+    <!-- Iris petals -->
+    <path d="M212 246 C188 230, 174 196, 194 176 C210 192, 216 218, 212 246 Z" fill="#FFFFFF" stroke-width="2.2"/>
+    <path d="M212 246 C238 228, 250 194, 232 174 C216 190, 210 218, 212 246 Z" fill="url(#tone-light)" stroke-width="2.2"/>
+    <path d="M212 246 C178 242, 160 264, 176 286 C194 282, 206 266, 212 246 Z" fill="url(#tone-mid)" stroke-width="2"/>
+    <path d="M212 246 C244 242, 260 264, 244 286 C226 282, 218 266, 212 246 Z" fill="#FFFFFF" stroke-width="2"/>
+    <path d="M212 242 C202 214, 204 186, 213 162 C222 186, 224 214, 212 242 Z" fill="#FFFFFF" stroke-width="2.2"/>
+    <line x1="212" y1="242" x2="213" y2="178" stroke-width="1.2"/>
+  </g>
+
+  <!-- Drifting iris petals & sparkle -->
+  <path d="M446 346 C460 334, 476 342, 468 358 C458 364, 444 358, 446 346 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+  <path d="M138 206 C148 194, 164 198, 158 214 C150 220, 138 216, 138 206 Z" fill="url(#tone-light)" stroke="#0A0A0A" stroke-width="1.5"/>
+  <path d="M430 128 L434 140 L446 144 L434 148 L430 160 L426 148 L414 144 L426 140 Z" fill="#0A0A0A"/>
+</svg>

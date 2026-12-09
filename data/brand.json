@@ -1,15 +1,16 @@
-﻿{
+{
   "brandInfo": {
     "name": "RapsDcant",
-    "tagline": "Perfumes of Distinction",
+    "locationLine": "BUTIK PARFUM MEWAH • EST. 2024",
+    "tagline": "Parfum Berkarakter Tinggi",
     "foundingYear": 2024,
-    "heritage": "Crafted for the modern connoisseur, RapsDcant represents the pinnacle of perfumery art. Our fragrances are born from a passion for the extraordinary, combining rare ingredients with masterful craftsmanship to create scents that tell stories.",
-    "vision": "To redefine luxury fragrance through innovation, authenticity, and an unwavering commitment to excellence."
+    "heritage": "Diracik untuk penikmat wewangian modern, RapsDcant menghadirkan seni parfum tingkat tinggi dengan memadukan bahan baku langka dan komposisi berkarakter kuat.",
+    "vision": "Mendefinisikan ulang parfum mewah melalui keberanian aroma, keaslian bahan, dan ketelitian komposisi."
   },
   "contact": {
     "email": "hello@rapsdcant.com",
     "phone": "+1-555-246-8100",
-    "address": "1200 Luxury Avenue, Suite 400\nBeverly Hills, CA 90210\nUnited States"
+    "address": "1200 Luxury Avenue, Suite 400\nBeverly Hills, CA 90210\nAmerika Serikat"
   },
   "social": {
     "instagram": "https://instagram.com/rapsdcant",
@@ -18,7 +19,7 @@
   },
   "shippingInfo": {
     "freeShippingThreshold": 150,
-    "processingTime": "2-3 business days",
+    "processingTime": "2-3 hari kerja",
     "expressAvailable": true
   }
 }
